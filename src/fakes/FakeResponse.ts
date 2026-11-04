@@ -22,7 +22,6 @@ export default class FakeResponse implements Response {
     public readonly body!: Response['body'];
     public readonly bodyUsed!: boolean;
     public readonly headers: Headers;
-    public readonly ok!: boolean;
     public readonly redirected!: boolean;
     public readonly status: number;
     public readonly statusText!: string;
@@ -31,6 +30,10 @@ export default class FakeResponse implements Response {
     public readonly url!: string;
 
     private rawBody: string;
+
+    public get ok(): boolean {
+        return this.status >= 200 && this.status < 300;
+    }
 
     public constructor(rawBody: string = '', headers: Record<string, string> = {}, status: number = 200) {
         this.rawBody = rawBody;
