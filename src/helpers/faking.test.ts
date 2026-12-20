@@ -1,6 +1,7 @@
+import { faker } from '@noeldemartin/faker';
 import { describe, expect, it } from 'vite-plus/test';
 
-import { fakeContainerUrl, fakeDocumentUrl, fakeResourceUrl } from './faking';
+import { fakeContainerUrl, fakeDocumentUrl, fakeResourceUrl, fakeUniqueValues } from './faking';
 
 describe('Faking helpers', () => {
     it('Generates unique document urls in the same container', () => {
@@ -30,5 +31,12 @@ describe('Faking helpers', () => {
         expect(fakeResourceUrl({ containerUrl, name: 'My Document', hash: 'me' })).toEqual(
             `${containerUrl}my-document#me`,
         );
+    });
+
+    it('Generates unique values', () => {
+        const values = fakeUniqueValues(() => faker.datatype.number({ min: 1, max: 10 }), 10);
+
+        expect(values).toHaveLength(10);
+        expect(new Set(values).size).toBe(10);
     });
 });

@@ -1,5 +1,6 @@
 import { faker } from '@noeldemartin/faker';
 import { stringToSlug } from '@noeldemartin/utils';
+import type { Tuple } from '@noeldemartin/utils';
 
 export interface ContainerOptions {
     baseUrl: string;
@@ -47,4 +48,8 @@ export function fakeResourceUrl(options: Partial<ResourceOptions> = {}): string 
     const hash = options.hash ?? 'it';
 
     return documentUrl + '#' + hash;
+}
+
+export function fakeUniqueValues<T, TCount extends number>(fake: () => T, count: TCount): Tuple<T, TCount> {
+    return faker.helpers.uniqueArray(fake, count) as Tuple<T, TCount>;
 }
