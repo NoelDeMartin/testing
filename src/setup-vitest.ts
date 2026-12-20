@@ -6,7 +6,7 @@ import { beforeEach, vi } from 'vitest';
 beforeEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
-    vi.clearAllMocks();
+    vi.resetAllMocks();
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
 
