@@ -12,10 +12,19 @@
         "dist"
     ],
     "type": "module",
-    "sideEffects": false,
+    "sideEffects": [
+        "./dist/setup-vitest.js",
+        "./src/setup-vitest.ts"
+    ],
     "exports": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./setup-vitest": {
+            "types": "./dist/setup-vitest.d.ts",
+            "default": "./dist/setup-vitest.js"
+        }
     },
     "scripts": {
         "build": "vp pack",
