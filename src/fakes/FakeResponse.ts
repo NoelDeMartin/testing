@@ -24,7 +24,7 @@ export default class FakeResponse implements Response {
     public readonly headers: Headers;
     public readonly redirected!: boolean;
     public readonly status: number;
-    public readonly statusText!: string;
+    public readonly statusText: string = '';
     public readonly trailer!: Promise<Headers>;
     public readonly type!: Response['type'];
     public readonly url!: string;
@@ -46,7 +46,7 @@ export default class FakeResponse implements Response {
     }
 
     public async blob(): Promise<Blob> {
-        throw new Error('FakeResponse.blob() is not implemented');
+        return new Blob([this.rawBody], { type: this.headers.get('Content-Type') ?? '' });
     }
 
     public bytes(): Response extends { bytes(): infer TResponse } ? TResponse : Promise<Uint8Array> {

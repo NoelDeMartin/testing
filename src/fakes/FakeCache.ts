@@ -1,14 +1,35 @@
+const NULL_BODY_STATUSES = [204, 205, 304];
+
+export interface FakeCachedResponse {
+    body: Blob;
+    status: number;
+    statusText: string;
+    headers: [string, string][];
+}
+
 export default class FakeCache {
-    public responses = new Map<string, Blob>();
+    public responses = new Map<string, FakeCachedResponse>();
 
     public async match(url: string): Promise<Response | undefined> {
-        const blob = this.responses.get(url);
+        const response = this.responses.get(url);
 
-        return blob && new Response(blob);
+        return (
+            response &&
+            new Response(NULL_BODY_STATUSES.includes(response.status) ? null : response.body, {
+                status: response.status,
+                statusText: response.statusText,
+                headers: response.headers,
+            })
+        );
     }
 
     public async put(url: string, response: Response): Promise<void> {
-        this.responses.set(url, await response.blob());
+        this.responses.set(url, {
+            body: await response.blob(),
+            status: response.status,
+            statusText: response.statusText,
+            headers: Array.from(response.headers.entries()),
+        });
     }
 
     public async keys(url?: string): Promise<string[]> {
